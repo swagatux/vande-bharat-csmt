@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vande Bharat at Mumbai CSMT</title>
+<meta name="claude:search" content="A full-screen, scroll-driven illustrated scene. It opens on the painted building of Mumbai CSMT at dawn. Scrolling lifts it up through the mist into the station, where the Vande Bharat Express stands at platform 1. Then scrolling turns the camera from the front of the train to its side while the light changes from rose dawn to blue mist to gold. Then the train and the station move against each other in parallax, and the station ends in golden light. Then a dark mountain passes in front of everything, and behind it scene 2 opens: the train runs over a stone bridge in front of a waterfall in green Indian hills, and the view slowly rises over villages, rice fields, a temple and a river until the whole train is seen from straight above. Then white clouds close, and when they part scene 3 begins: snow mountains at sunrise with the Chenab arch bridge, first from very far away, then beside the train, then the camera turns to the front and goes very close. The snow dust turns the picture white, the white becomes the foam of waves, and the train crosses the Pamban bridge in a turquoise sea: its middle part comes down for the train, the train comes over the water towards the viewer, and the view rises until the train is seen from straight above. Then the tops of trees close over the sea and scene 4 begins: the train comes along a curve through a green Indian forest, passes very close with a banyan tree behind it, and the view rises over a wide valley with a long stone viaduct, a stream and white flowers in the evening mist. On the front screen stands INDIAN RAILWAYS behind the building, and wherever one scene goes over into the next a heading stands still for a moment: Vande Bharat, Western Ghats, Chenab Bridge, Pamban Bridge, Green Railways, Across India.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="modulepreload" href="front.js"><link rel="modulepreload" href="ride.js"><link rel="modulepreload" href="station.js"><link rel="modulepreload" href="feed.js"><link rel="modulepreload" href="unpack.js"><link rel="modulepreload" href="valley.js"><link rel="modulepreload" href="third.js"><link rel="modulepreload" href="bridges.js"><link rel="modulepreload" href="sea.js">
+<link rel="modulepreload" href="words.js"><link rel="modulepreload" href="motion.js">
+<link rel="preload" as="image" href="front/sky.webp"><link rel="preload" as="font" type="font/woff2" href="fonts/heading.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="fonts/heading-narrow.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="fonts/akira.woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<!-- GSAP moves the opening, the headings, the scroll hint and the last line (front.js, words.js, motion.js). If it can't be loaded, the page moves as before -->
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<style>
+/* headings: put "Obviously Super" here as soon as its files are there, see fonts/licences.txt.  small texts: Akira Expanded */
+@font-face{font-family:Heading;src:url(fonts/heading.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Heading Narrow";src:url(fonts/heading-narrow.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Akira;src:url(fonts/akira.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Yatra;src:url(fonts/yatra.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;background:#7d6284}
+.ride{height:5289vh}                                  /* the script sets the exact length, see LEAD in front.js, SCREENS in ride.js and PART in valley.js, bridges.js, sea.js and forest.js */
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#f0b3ab}
+.station{position:absolute;inset:0;will-change:transform}
+.stage canvas,.poster,.stills img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.poster,.stills img{object-fit:cover;object-position:79% 60%}
+.stage #view{opacity:0;transition:opacity .6s}
+.stage.on #view{opacity:1}
+.stage #land{visibility:hidden}.stage #land.on{visibility:visible}
+.later img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s;pointer-events:none}.later img.on{opacity:1}
+.stills img{opacity:0;transition:opacity .5s}
+.stills img.on{opacity:1}
+
+/* ---------- main screen ---------- */
+/* front.js moves the layers with the scroll (transform); the slow movements below use translate, rotate and opacity, so the two never meet */
+.front{--h:max(41vw,clamp(84.7svh,73.8svh + 21.7vw,104.3svh));position:absolute;left:0;top:0;width:100%;height:103.5svh;overflow:hidden;will-change:transform;background:linear-gradient(#d692a0,#f0a6a4 32%,#fcc1aa 62%,#ffdcbc 86%,#ffecd1)}
+.front>*,.house>*,.mist{will-change:transform}
+.front picture,.front img,.mist img{display:block}
+.heaven{position:absolute;left:-2%;top:-3svh;width:104%;height:116svh;background:radial-gradient(44% 42% at 27.5% 54%,#ffeecd9c,#ffeecd5c 42%,#ffeecd00),url(front/sky.webp) 50% 0/cover}
+.cloud{position:absolute}.cloud img{width:100%}
+.cloud1{left:-5.5vw;top:9.9svh;width:max(88svh,37vw)}.cloud2{left:65vw;top:7.8svh;width:max(85svh,36vw)}.cloud3{left:47.5vw;top:33svh;width:max(102svh,43vw)}.cloud4{left:-12vw;top:39.6svh;width:max(112svh,47vw)}
+.house{position:absolute;left:50%;bottom:calc(var(--h)*-.0335);height:var(--h);aspect-ratio:3400/1554;translate:-50.6% 0}
+.house>*{position:absolute;left:0;top:0;width:100%}.house img{width:100%}
+.house .trees{top:73.359%}.house .wall{top:79.537%}
+.house .palm1{left:39.882%;top:61.004%;width:7.765%}.house .palm2{left:52.294%;top:60.103%;width:7.824%}.house .palm3{left:60.941%;top:68.597%;width:5.529%}
+@media (max-aspect-ratio:78/100){.house{aspect-ratio:1400/1554;translate:-50% 0}.house .palm1{left:24.857%;width:18.857%}.house .palm2{left:55%;width:19%}.house .palm3{left:76%;width:13.429%}}
+.mist{position:absolute;left:50%;translate:-50% 0;pointer-events:none}
+.mist img{width:100%;height:100%}
+.mist.a{top:85svh;width:max(114vw,190svh);height:60svh}.mist.b{top:102svh;width:max(150vw,190svh);height:62svh}
+.stage.gone .front,.stage.gone .mist{visibility:hidden}
+
+/* first only sky and mist are there; when its pictures have come, the building rises out of the mist, and then the air keeps moving a little.
+   With GSAP, front.js does the rising in one timeline and the class .rise (and so the keyframes below) is never set; the mist then gets its height from GSAP alone */
+.gsap .mist img{translate:none!important}
+.title .w{display:inline-block}
+.js .heaven,.js .front img,.js .mist img{opacity:0}
+.js .air .heaven{opacity:1;transition:opacity .7s}
+.js .air .mist.a img{opacity:1;translate:0 -42svh;transition:opacity .9s}
+.js .near .house img{opacity:.01}
+.js .here .heaven,.js .here .house img.got{opacity:1}
+.js .here .mist img.got{opacity:var(--o,1);translate:0 0}
+.js .here .cloud img.got{opacity:var(--o,.8)}
+.cloud2 img{--o:.85}.cloud3 img{--o:.65}.cloud4 img{--o:.7}.mist.b img{--o:.95}
+.palm1 img{transform-origin:55% 100%}.palm2 img{transform-origin:47% 100%}.palm3 img{transform-origin:55% 100%}
+@media (prefers-reduced-motion:no-preference){
+.rise .build img.got{animation:rise 2.1s .1s cubic-bezier(.16,.72,.22,1) both}
+.rise .trees img.got{animation:rise 2.1s .18s cubic-bezier(.16,.72,.22,1) both}
+.rise .palm3 img.got{animation:rise 2.1s .22s cubic-bezier(.16,.72,.22,1) both,sway 7.5s 2.5s ease-in-out infinite alternate}
+.rise .palm1 img.got{animation:rise 2.1s .26s cubic-bezier(.16,.72,.22,1) both,sway 6.4s 2.5s ease-in-out infinite alternate}
+.rise .palm2 img.got{animation:rise 2.1s .30s cubic-bezier(.16,.72,.22,1) both,sway 7.1s 2.6s ease-in-out infinite alternate-reverse}
+.rise .wall img.got{animation:rise 2.1s .32s cubic-bezier(.16,.72,.22,1) both}
+.rise .title{animation:rise 2.3s .55s cubic-bezier(.16,.72,.22,1) both}
+.rise .cloud img.got{animation:puff 2.2s .2s ease-out both,drift 64s ease-in-out infinite alternate}
+.rise .cloud2 img.got,.rise .cloud4 img.got{animation-duration:2.2s,78s;animation-direction:normal,alternate-reverse}
+.rise .mist.a img.got{animation:sink 2.5s cubic-bezier(.32,.06,.2,1) both,flow 38s 2.5s ease-in-out infinite alternate}
+.rise .mist.b img.got{animation:show .6s both,sink 2.5s .05s cubic-bezier(.32,.06,.2,1) both,flow 27s 2.6s ease-in-out infinite alternate-reverse}
+.gone .front *,.gone .mist *{animation-play-state:paused!important}
+}
+@keyframes show{from{opacity:0}}
+@keyframes rise{from{opacity:0;translate:0 11svh}40%{opacity:1}to{translate:0 0}}
+@keyframes puff{from{opacity:0}}
+@keyframes drift{from{translate:-2.2% 0}to{translate:3.2% 0}}
+@keyframes sink{from{translate:0 -42svh}to{translate:0 0}}
+@keyframes flow{from{translate:0 0}to{translate:2.4% 0}}
+@keyframes sway{from{rotate:0deg}to{rotate:.9deg}}
+
+/* ---------- headings ---------- */
+/* the title stands in the sky behind the building: one word on each side of the dome, both of the same height and width */
+.house .title{--c:min(var(--h)*.122,(47.5vw - var(--h)*.138)/7.75);left:49.86%;top:12.4%;width:0;height:0;margin:0;color:#fff3df;white-space:nowrap}
+.title b,.title small{position:absolute;font-weight:400;line-height:1}
+.title .a{right:calc(var(--h)*.138);top:calc(var(--c)*-.207);font:400 calc(var(--c)/.75)/1 Heading,"Arial Black",Impact,sans-serif}
+.title .b{left:calc(var(--h)*.138);top:calc(var(--c)*-.216);font:400 calc(var(--c)/.77)/1 "Heading Narrow",Heading,"Arial Black",Impact,sans-serif}
+.title small{top:calc(var(--c)*1.24);font:800 max(8.5px,var(--c)*.148)/1 Akira,"Arial Black",sans-serif;letter-spacing:.055em;color:#fff8ea}
+.title .c{right:calc(var(--h)*.138)}.title .d{left:calc(var(--h)*.138)}
+@media (max-aspect-ratio:78/100){.house .title{--t:min(1vw,.44svh);left:50%;top:calc(6.2svh - 103.5svh + var(--h)*.9665)}
+.title .a{right:auto;left:0;translate:-50% 0;font-size:calc(var(--t)*16.6);top:calc(var(--t)*-2.55)}.title .b{left:0;translate:-50% 0;font-size:calc(var(--t)*14.2);top:calc(var(--t)*12.6)}.title small{font-size:max(9px,var(--t)*2.55);top:calc(var(--t)*28.2)}.title .c{right:auto;left:0;translate:-50% 0}.title .d{display:none}}
+.js .title{opacity:0}.js .here .title{opacity:1}
+
+/* in the middle of the screen, where one scene goes over into the next.  words.js moves the letters with the scroll */
+.words{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.card{--c:min(6.9vw,16.5svh);--ink:#fff3df;position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;color:var(--ink);visibility:hidden}
+.card.on{visibility:visible}
+.card::before{content:"";position:absolute;inset:0;opacity:var(--k,0);background:var(--air,none);transform:scale(var(--b,1))}      /* --b: the glow breathes (words.js) */
+.card>*{position:relative}
+.card h2{margin:0;font:400 calc(var(--c)/.75)/1 Heading,"Arial Black",Impact,sans-serif}
+.card h2 span{display:block;height:.80em;line-height:.695em;white-space:nowrap;overflow:hidden;padding:0 .06em}.card h2 span+span{margin-top:.062em}
+.card h2 i{display:inline-block;font-style:normal}.card.on h2 i,.card.on p{will-change:transform}
+.card p{margin:calc(var(--c)*.26) 0 0;font:800 clamp(10px,var(--c)*.176,23px)/1.35 Akira,"Arial Black",sans-serif;letter-spacing:.045em;text-wrap:balance;max-width:92vw}
+.card p+p{margin-top:.62em;font-size:clamp(8.5px,var(--c)*.118,15px);opacity:.92;letter-spacing:.07em}
+.bharat{--c:min(5.35vw,19svh);--air:radial-gradient(66% 44% at 50% 52%,#d5647fb8,#d5647f70 48%,#d5647f00)}
+.bharat h2 span{display:inline-block;height:.80em}.bharat h2 span+span{margin:0 0 0 .22em}
+.bharat h2{filter:drop-shadow(0 .035em .10em #7a274670)}
+.ghats{--air:radial-gradient(75% 46% at 50% 108%,#ff9a5c5c,#8a3f6a4d 45%,#8a3f6a00),radial-gradient(60% 50% at 50% 50%,#3a254d80,#3a254d00)}
+.chenab{--ink:#2f2c63;--air:radial-gradient(70% 60% at 50% 46%,#ffd9cf8c,#cfd3ff66 60%,#cfd3ff00)}
+.pamban{--ink:#134c68;--air:radial-gradient(70% 60% at 50% 50%,#c9f0ea8c,#ffe3d26b 62%,#ffe3d200)}
+.green,.across{--ink:#fffbe6;--air:radial-gradient(64% 52% at 50% 50%,#1d3d1399,#1d3d1352 55%,#1d3d1300)}
+.plain .ghats{--air:linear-gradient(#150d18e0,#150d18e0)}.plain .chenab{--air:linear-gradient(#eef0ffdb,#eef0ffdb)}.plain .pamban{--air:linear-gradient(#f3fbfadb,#f3fbfadb)}.plain .green,.plain .across{--air:linear-gradient(#1f3f1699,#1f3f1699)}
+@media (max-aspect-ratio:1/1){.card,.bharat{--c:min(10vw,12svh)}.ghats{--c:min(9.3vw,12svh)}.green{--c:min(8.5vw,12svh)}.bharat h2 span{display:block}.bharat h2 span+span{margin:.062em 0 0}.card p{font-size:clamp(10px,3.05vw,22px)}.card p+p{font-size:clamp(8.5px,2.35vw,16px)}}
+
+/* the last line, at the lower edge of the end screen */
+.foot{position:absolute;inset:auto 0 0;margin:0;padding:9svh max(22px,2.2vw) max(15px,2.1svh);display:flex;justify-content:space-between;align-items:end;gap:14px;font:800 clamp(8.5px,.62vw,12px)/1.35 Akira,"Arial Black",sans-serif;letter-spacing:.07em;color:#fff3df;background:linear-gradient(#3b1d4300,#3b1d4380);opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s;pointer-events:none}
+.foot.on{opacity:1;visibility:visible;transition:opacity 1.6s 1.6s,visibility 0s}
+@media (max-aspect-ratio:1/1){.foot{flex-direction:column;align-items:center;text-align:center;gap:.5em}}
+.foot .m,.foot .m>span{display:inline-block}.foot .m{overflow:hidden;vertical-align:bottom}      /* with GSAP each word rises out of its line (motion.js) */
+
+/* thin line while pictures are still loading */
+.load{position:absolute;left:0;bottom:0;width:100%;height:3px;background:#fff3d6;transform:scaleX(0);transform-origin:0 50%;transition:opacity .5s,transform .3s}
+.load.off,.load.wait{opacity:0}
+
+/* small hint at the start */
+.hint{position:absolute;left:0;right:0;bottom:max(20px,env(safe-area-inset-bottom));display:grid;justify-items:center;gap:8px;color:#fffaf3;font:600 14px/1 "Avenir Next","Segoe UI",system-ui,sans-serif;letter-spacing:.04em;text-shadow:0 0 3px #4a1c3c,0 0 9px #4a1c3ccc,0 1px 16px #4a1c3c;opacity:0;transition:opacity .6s;pointer-events:none}
+.hint i{width:2px;height:26px;border-radius:2px;background:linear-gradient(#fffaf3 45%,#fffaf34d 0) 0 0/100% 200%;box-shadow:0 0 3px #4a1c3ccc,0 0 8px #4a1c3c99;animation:down 1.8s ease-in-out infinite}
+.here .hint{opacity:1}.rise .hint{transition-delay:2.1s}
+.stage .hint.off{opacity:0;transition-delay:0s}
+@keyframes down{0%{background-position:0 100%}60%,100%{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.hint i{animation:none}.stage #view,.stills img,.later img{transition:none}}
+</style>
+</head>
+<body>
+<main class="ride" id="ride">
+  <div class="stage" id="stage">
+    <div class="station">
+      <img class="poster" src="poster/0.webp" alt="" fetchpriority="low" decoding="async">
+      <div class="stills" aria-hidden="true">
+        <img data-src="poster/0.webp" data-from="0" alt=""><img data-src="poster/1.webp" data-from="0.9" alt=""><img data-src="poster/2.webp" data-from="2.5" alt=""><img data-src="poster/3.webp" data-from="5" alt="">
+      </div>
+      <canvas id="view" role="img" aria-label="An illustrated Vande Bharat Express at Mumbai CSMT, platform 1. Scrolling turns the view from the front of the train to its side. Then the train leaves the station."></canvas>
+    </div>
+    <canvas id="land" role="img" aria-label="A dark mountain passes in front of the station. Behind it the Vande Bharat Express runs over a stone bridge in front of a waterfall in the Western Ghats, and goes on past a village, rice fields, a temple and a river. The view slowly rises until the whole train can be seen from straight above."></canvas>
+    <div class="later" aria-hidden="true"><img data-src="poster/5.webp" data-from="0.2" alt=""><img data-src="poster/6.webp" data-from="1.2" alt=""><img data-src="poster/7.webp" data-from="4.2" alt=""><img data-src="poster/8.webp" data-from="5.5" alt=""><img data-src="poster/9.webp" data-from="7" alt=""><img data-src="poster/10.webp" data-from="11.5" alt=""><img data-src="poster/11.webp" data-from="14.2" alt=""><img data-src="poster/12.webp" style="object-position:74% 50%" data-from="17.5" alt=""><img data-src="poster/13.webp" data-from="19.4" alt=""><img data-src="poster/14.webp" data-from="20.2" alt=""><img data-src="poster/15.webp" data-from="21.2" alt=""><img data-src="poster/16.webp" data-from="22.95" alt=""><img data-src="poster/17.webp" style="object-position:74% 50%" data-from="24.85" alt=""><img data-src="poster/18.webp" style="object-position:62% 50%" data-from="27.25" alt=""><img data-src="poster/19.webp" style="object-position:50% 50%" data-from="28.95" alt=""><img data-src="poster/20.webp" data-from="30.75" alt=""><img data-src="poster/21.webp" style="object-position:42% 50%" data-from="31.6" alt=""><img data-src="poster/22.webp" style="object-position:62% 50%" data-from="34.9" alt=""><img data-src="poster/23.webp" style="object-position:62% 50%" data-from="37.6" alt=""><img data-src="poster/24.webp" style="object-position:40% 50%" data-from="41.9" alt=""></div>
+    <div class="front" role="img" aria-label="The painted building of Mumbai CSMT at dawn, with its dome, clock and corner towers, palm trees in front of it and mist at its foot.">
+      <div class="heaven"></div>
+      <picture class="cloud cloud1"><source type="image/avif" srcset="front/cloud1.avif"><img src="front/cloud1.webp" alt="" fetchpriority="low" decoding="async"></picture><picture class="cloud cloud2"><source type="image/avif" srcset="front/cloud0.avif"><img src="front/cloud0.webp" alt="" fetchpriority="low" decoding="async"></picture>
+      <picture class="cloud cloud3"><source type="image/avif" srcset="front/cloud2.avif"><img src="front/cloud2.webp" alt="" fetchpriority="low" decoding="async"></picture><picture class="cloud cloud4"><source type="image/avif" srcset="front/cloud2.avif"><img src="front/cloud2.webp" alt="" fetchpriority="low" decoding="async"></picture>
+      <div class="house">
+        <h1 class="title"><b class="a">INDIAN</b> <b class="b">RAILWAYS</b> <small class="c">LIFELINE TO THE NATION</small> <small class="d">ON TRACK SINCE 1853</small></h1>
+        <picture class="build"><source media="(max-aspect-ratio:78/100)" type="image/avif" srcset="front/p/build.avif"><source media="(max-aspect-ratio:78/100)" srcset="front/p/build.webp"><source type="image/avif" srcset="front/build.avif"><img src="front/build.webp" alt="" fetchpriority="high" decoding="async"></picture>
+        <picture class="trees"><source media="(max-aspect-ratio:78/100)" type="image/avif" srcset="front/p/trees.avif"><source media="(max-aspect-ratio:78/100)" srcset="front/p/trees.webp"><source type="image/avif" srcset="front/trees.avif"><img src="front/trees.webp" alt="" decoding="async"></picture>
+        <picture class="palm3"><source type="image/avif" srcset="front/palm3.avif"><img src="front/palm3.webp" alt="" decoding="async"></picture><picture class="palm1"><source type="image/avif" srcset="front/palm1.avif"><img src="front/palm1.webp" alt="" decoding="async"></picture><picture class="palm2"><source type="image/avif" srcset="front/palm2.avif"><img src="front/palm2.webp" alt="" decoding="async"></picture>
+        <picture class="wall"><source media="(max-aspect-ratio:78/100)" type="image/avif" srcset="front/p/wall.avif"><source media="(max-aspect-ratio:78/100)" srcset="front/p/wall.webp"><source type="image/avif" srcset="front/wall.avif"><img src="front/wall.webp" alt="" decoding="async"></picture>
+      </div>
+    </div>
+    <div class="words">
+      <section class="card bharat"><h2><span>VANDE</span> <span>BHARAT</span></h2><p>INDIA'S FIRST SEMI HIGH SPEED TRAIN</p><p>160 KM/H - DESIGNED AND BUILT IN INDIA</p></section>
+      <section class="card ghats"><h2><span>WESTERN</span> <span>GHATS</span></h2><p>91 TUNNELS AND 1,891 BRIDGES</p><p>THE KONKAN RAILWAY, 739 KM BETWEEN MOUNTAINS AND SEA</p></section>
+      <section class="card chenab"><h2><span>CHENAB</span> <span>BRIDGE</span></h2><p>THE HIGHEST RAILWAY ARCH BRIDGE IN THE WORLD</p><p>359 METRES ABOVE THE RIVER</p></section>
+      <section class="card pamban"><h2><span>PAMBAN</span> <span>BRIDGE</span></h2><p>WAVES BENEATH, TRAINS ABOVE</p><p>INDIA'S FIRST VERTICAL LIFT SEA BRIDGE, 2.07 KM LONG</p></section>
+      <section class="card green"><h2><span>GREEN</span> <span>RAILWAYS</span></h2><p>ON THE WAY TO NET ZERO CARBON BY 2030</p></section>
+      <section class="card across"><h2><span>ACROSS</span> <span>INDIA</span></h2><p>ABOUT 25,000 TRAINS EVERY DAY</p></section>
+    </div>
+    <picture aria-hidden="true" class="mist a"><source type="image/avif" srcset="front/mistA.avif"><img src="front/mistA.webp" alt="" fetchpriority="high" decoding="async"></picture><picture aria-hidden="true" class="mist b"><source type="image/avif" srcset="front/mistB.avif"><img src="front/mistB.webp" alt="" fetchpriority="low" decoding="async"></picture>
+    <p class="foot" id="foot"><span>SEE YOU ON THE NEXT TRAIN</span> <span>ILLUSTRATED CONCEPT, NOT AN OFFICIAL WEBSITE OF INDIAN RAILWAYS</span></p>
+    <div class="hint" id="hint" aria-hidden="true">Scroll<i></i></div>
+    <div class="load wait" id="load" aria-hidden="true"></div>
+  </div>
+</main>
+<script type="module" src="page.js"></script>
+</body>
+</html>

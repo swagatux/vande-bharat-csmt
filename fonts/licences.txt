@@ -1,0 +1,6 @@
+heading.woff2         Climate Crisis, Copyright 2020 The Climate Crisis Project Authors (https://github.com/dancoull/ClimateCrisis), SIL Open Font License 1.1, https://openfontlicense.org. Only the needed letters are kept.
+heading-narrow.woff2  Gasoek One, Copyright 2022 The Gasoek Project Authors (https://github.com/JAMO-TYPEFACE/Gasoek), SIL Open Font License 1.1, https://openfontlicense.org. Only the needed letters are kept.
+yatra.woff2           Yatra One, Copyright 2014 The Yatra Project Authors, SIL Open Font License 1.1, https://openfontlicense.org. Only the needed letters are kept.
+akira.woff2           Akira Expanded Demo by Typologic, free for personal use only. A full licence is needed for commercial use: https://creativemarket.com/typologic/4868098-Akira-Expanded
+
+The two heading fonts stand in for "Obviously Super" by OH no Type Company (https://ohnotype.co/fonts/obviously). To use it, replace heading.woff2 (Wide or Extended Super) and heading-narrow.woff2 (Narrow or Normal Super).
