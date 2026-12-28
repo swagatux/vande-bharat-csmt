@@ -74,6 +74,7 @@ export function navigation(nav, stage, calm, { groups, places, first, leap, ther
   // p: place on the page, end: the page ends here.  Going on, the menu makes room for the pictures; going back, or at either end, it is there again
   return (p, end) => {
     if (!shown && stage.classList.contains('here')) { shown = true; setTimeout(() => nav.classList.add('here'), p < .06 && !calm.matches ? 1900 : 0); }
+    nav.classList.toggle('alone', alone(p));      // the button in the corner stays through every scene, it only leaves the building on a phone in peace
     if (alone(p)) { if (!away && !going) { shut(); tuck(true); } } else if (alone(spot) && !going) tuck(false);      // the building has gone: here the menu comes in
     if (p === spot) return; spot = p; low = Math.min(low, p); high = Math.max(high, p);
     if (!going && !alone(p)) { if (p < .25 || p > end - .12 || high - p > .12) tuck(false); else if (p - low > .2 && !(phone.matches && p < first + .6) && open < 0 && !nav.contains(document.activeElement)) tuck(true); }
