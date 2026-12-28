@@ -64,7 +64,9 @@ export function navigation(nav, stage, calm, { groups, places, first, leap, ther
   let going = false;
   async function travel(name, title) {
     if (going || !(name in places)) return; going = true; shut(); document.activeElement?.blur(); stop.textContent = title; mist.classList.add('on'); await wait(calm.matches ? 200 : 520);
-    leap(places[name]); await frame(); await frame(); const t = performance.now(); while (!there() && performance.now() - t < 20000) await wait(80); await wait(Math.max(160, 420 - (performance.now() - t)));
+    let enough = false; const stopIt = () => { enough = true; }, ways = ['wheel', 'touchmove', 'keydown']; leap(places[name]); await frame(); await frame(); for (const w of ways) addEventListener(w, stopIt, { passive: true });
+    const t = performance.now(); while (!there() && !enough && performance.now() - t < 90000) await wait(80); for (const w of ways) removeEventListener(w, stopIt);      // on the first visit the pictures may still be on their way: the line at the lower edge shows how far they are.  Whoever scrolls does not have to wait
+    await wait(Math.max(160, 420 - (performance.now() - t)));
     land(); mist.classList.remove('on'); tuck(alone(places[name])); going = false;
   }
 

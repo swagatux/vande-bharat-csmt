@@ -185,6 +185,7 @@ html,body{margin:0;background:#7d6284}
 /* the mist between two places */
 .travel{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;padding:0 20px;text-align:center;color:#3b1d43;font:800 clamp(18px,2.4vw,34px)/1.15 Akira,"Arial Black",sans-serif;text-transform:uppercase;background:linear-gradient(#e7a3a6,#fcc1aa 55%,#ffe3c6);opacity:0;visibility:hidden;transition:opacity .7s ease-in-out,visibility 0s .7s}
 .travel.on{opacity:1;visibility:visible;transition:opacity .45s ease-in-out,visibility 0s}
+.travel.on~.load{height:5px;background:#3b1d43}
 .travel small{font-size:11px;letter-spacing:.07em}
 @media (max-width:700px){.nav{font-size:14px}.bar button,.over span{padding:1px 12px 0}.list{flex-direction:column;width:min(100vw - 24px,400px)}.list ul{order:1;padding:10px 12px 6px}.view{width:100%;height:auto;aspect-ratio:720/430}}
 @media (max-width:359px){.bar button,.over span{padding:1px 8px 0}}
