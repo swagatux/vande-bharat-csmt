@@ -20,7 +20,7 @@ export function navigation(nav, stage, calm, { groups, places, first, leap, ther
   const list = i => [...lists[i].querySelectorAll('a')];
   // the picture that belongs to a link comes out of a blur
   function look(i, a) { const n = list(i).indexOf(a); lists[i].querySelectorAll('figure').forEach((f, k) => f.classList.toggle('on', k === n)); }
-  function under(i) { const w = words[i]; pill.style.width = w.offsetWidth + 'px'; pill.style.transform = `translateX(${w.offsetLeft}px)`; over.style.clipPath = `inset(3px ${bar.offsetWidth - w.offsetLeft - w.offsetWidth}px 3px ${w.offsetLeft}px round 99px)`; }
+  function under(i) { const w = words[i]; nav.style.setProperty('--bar', bar.offsetWidth + 'px'); pill.style.width = w.offsetWidth + 'px'; pill.style.transform = `translateX(${w.offsetLeft}px)`; over.style.clipPath = `inset(3px ${bar.offsetWidth - w.offsetLeft - w.offsetWidth}px 3px ${w.offsetLeft}px round 99px)`; }
   function fit(i) {
     const l = lists[i], w = l.offsetWidth, b = bar.getBoundingClientRect(), n = nav.getBoundingClientRect(), e = words[i], mid = b.left - n.left + e.offsetLeft + e.offsetWidth / 2;
     panel.style.width = w + 'px'; panel.style.height = l.offsetHeight + 'px'; panel.style.setProperty('--x', Math.round(Math.min(n.width - EDGE - w, Math.max(EDGE, mid - w / 2))) + 'px');
