@@ -8,18 +8,29 @@ import { moment, paint, crop, SCREENS, TOTAL, FOLLOW, COUNT } from './ride.js';
 import { Valley, moment as over, covers, pause, LENGTH, PART as LAND } from './valley.js';
 import { Third, moment as beyond, LENGTH as MORE, FIRST, SHORE, LAST as EVENING, OVER } from './third.js';
 import { picture, pump, waiting, onfeed } from './feed.js';
-import { inner, outer, pace, headings } from './words.js';
-import { hintMotion, footMotion } from './motion.js';
+import { inner, outer, middle, pace, headings } from './words.js';
+import { navigation } from './nav.js';
+import { sceneNotes } from './notes.js';
+import { hintMotion, footMotion, thanksMotion } from './motion.js';
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), byId = id => document.getElementById(id);
 const ride = byId('ride'), stage = byId('stage'), canvas = byId('view'), land = byId('land'), bar = byId('load'), hint = byId('hint'), foot = byId('foot'), station = stage.querySelector('.station');
 const SECOND = LEAD + 7.19, THIRD = SECOND + LENGTH, END = THIRD + MORE;               // scene 2 begins here, at this place of scene 1: the nose of the train is just about to leave the picture, and the mountain comes in from the right.  Scene 3 begins in the white of the clouds in which scene 2 ends
 const LAST = outer(END);                                                              // the same on the page: at the headings the story waits for a moment while the page is scrolled on (words.js)
+const THANKS = 1.1;                                                                   // screens of scroll after the story has stopped: the last picture goes soft and the thanks come up (motion.js)
 const calm = matchMedia('(prefers-reduced-motion: reduce)'), phone = Math.min(screen.width, screen.height) < 500, net = navigator.connection;
 const weak = !net ? 0 : net.saveData || /2g/.test(net.effectiveType) ? 2 : /3g/.test(net.effectiveType) ? 1 : 0;      // a weak connection gets smaller pictures: 1 of the train, 2 of the station too
 const small = phone || weak > 1;
-ride.style.height = (LAST + 1) * 100 + 'svh';
-const front = mainScreen(stage, calm), words = headings(stage, calm), cue = hintMotion(hint, stage, calm), closing = footMotion(foot, calm);      // cue: the scroll hint, closing: the last line (motion.js)
+ride.style.height = (LAST + THANKS + 1) * 100 + 'svh';
+const front = mainScreen(stage, calm), words = headings(stage, calm), cue = hintMotion(hint, stage, calm), closing = footMotion(foot, calm), thanks = thanksMotion(byId('thanks'), calm), notes = sceneNotes(byId('notes'));      // cue: the scroll hint, closing: the last line, thanks: where the page ends (motion.js)
+
+// the menu.  places: where each link goes.  A heading: the middle of its wait, a number: a place of the story
+let leaping = false;                                          // the mist of the menu is closed: the page jumps instead of gliding
+const menu = navigation(byId('nav'), stage, calm, {
+  first: LEAD * .95, groups: [0, outer(9.2), outer(18.7), outer(39.2)],
+  places: { csmt: 0, bharat: middle('bharat'), platform: outer(LEAD + .95), ghats: middle('ghats'), villages: outer(SECOND + 5.6), river: outer(SECOND + 7.3), chenab: middle('chenab'), pamban: middle('pamban'), green: middle('green'), banyan: outer(SECOND + 36.7), across: middle('across') },
+  leap: p => { leaping = true; scrollTo({ top: ride.getBoundingClientRect().top + scrollY + p * stage.clientHeight, behavior: 'instant' }); wake(); }, there: () => !held, land: () => { leaping = false; }
+});
 
 let S = null, gl = null, ready = false, on = false;           // station.  ready: it can be drawn.  on: it has taken the place of the still pictures
 let V = null, second = 0, B = null, third = 0;                // scene 2.  second: 0 not there yet, 1 the mountain is ready, 2 all of it.  scenes 3 and 4, the same: 1 the snow part, 2 the sea too, 3 the forest and the valley, 4 the end screen
@@ -37,7 +48,7 @@ const past = v => clamp(v - LEAD, 0, TOTAL);
 function goal() {
   const want = -ride.getBoundingClientRect().top / (stage.clientHeight || 1); let from = 0, end = plain || flat || bare || third > 3 ? END : third > 2 ? THIRD + EVENING : third > 1 ? THIRD + SHORE : third ? THIRD + FIRST : second > 1 ? THIRD - LAND.clouds * .9 : second ? SECOND + pause(stage.clientWidth, stage.clientHeight) : SECOND;
   if (on && !plain && go < SECOND + .5) { const [a, b] = span; if (a > 0) from = LEAD + a; if (LEAD + b < end) { end = LEAD + b; part = files / FILES; } }
-  const more = end < END; from = from && outer(from); end = outer(end); const wait = want > end + 0.03 && more || want < from - 0.03; if (wait !== held) { held = wait; if (ready) bar.classList.toggle('off', !held); } if (held) bar.style.transform = `scaleX(${Math.max(0.04, part)})`; return clamp(want, from, end);
+  const more = end < END; from = from && outer(from); end = outer(end) + (more ? 0 : THANKS); const wait = want > end + 0.03 && more || want < from - 0.03; if (wait !== held) { held = wait; if (ready) bar.classList.toggle('off', !held); } if (held) bar.style.transform = `scaleX(${Math.max(0.04, part)})`; return clamp(want, from, end);
 }
 
 // ---------- Size ----------
@@ -111,13 +122,13 @@ function tick(now) {
   if (now - last < beat && at >= LEAD) return wake();
   const seldom = now - last > 400, dt = clamp((now - last) / 1000, 0.001, 0.1), to = goal(); last = now;
   if (at < 0) at = to;
-  if (calm.matches) { at = to; speed = 0; }
+  if (calm.matches || leaping) { if (at !== to) wake(); at = to; speed = 0; }      // once more: how far the page may go depends on where it is, see goal
   else {                                                     // a soft spring: starts and stops gently, never swings over
     const w = 1.5 / (at < LEAD ? GLIDE : FOLLOW), n = Math.ceil(dt / 0.008), h = dt / n;
     for (let i = 0; i < n; i++) { speed += (w * w * (to - at) - 2 * w * speed) * h; at += speed * h; }
     if (Math.abs(to - at) < 0.0002 && Math.abs(speed) < 0.002) { at = to; speed = 0; }
   }
-  cue(at <= 0.06 && stage.classList.contains('here')); go = inner(at); closing(go >= THIRD + EVENING + OVER && EVENING < MORE); quickness = Math.abs(speed) * pace(at); words(at);
+  cue(at <= 0.06 && stage.classList.contains('here')); go = inner(Math.min(at, LAST)); closing(go >= THIRD + EVENING + OVER && EVENING < MORE); thanks((at - LAST) / THANKS); quickness = at > LAST ? 0 : Math.abs(speed) * pace(at); words(at); notes(at > LAST + .04 ? -1 : go); menu(at, LAST + THANKS);      // past LAST the story stands still and only the thanks move
   const q = Math.min(1, at / LEAD), s = past(go), busy = front.move(q, dt), next = travel(go - SECOND, dt, now), before = front.covered(q), covered = before || next > 1; bar.classList.toggle('wait', before);      // covered: the main screen still hides the station
   if (ready && seen && (on || reach(s))) {
     if (!on) span = reach(s); read(); if (!speed) settle();

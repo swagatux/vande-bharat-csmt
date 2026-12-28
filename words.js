@@ -14,6 +14,7 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), out = t => 1 - (
 const stops = Object.entries(WAITS).sort((a, b) => a[1][0] - b[1][0]).map(([name, [at, soft, wait]]) => ({ name, at, soft, wait, long: 2 * soft + wait })); { let sum = 0; for (const s of stops) { s.from = s.at - s.soft + sum; s.to = s.from + s.long; sum += s.wait; } }
 export function inner(p) { let sum = 0; for (const s of stops) { if (p < s.from) return p - sum; if (p < s.to) { const t = 2 * (p - s.from) / s.long - 1, m = s.long / (2 * s.soft); return s.at + s.soft * Math.sign(t) * Math.abs(t) ** m; } sum += s.wait; } return p - sum; }
 export function outer(i) { let sum = 0; for (const s of stops) { if (i <= s.at - s.soft) return i + sum; if (i < s.at + s.soft) { const v = (i - s.at) / s.soft, m = s.long / (2 * s.soft); return s.from + s.long * (.5 + .5 * Math.sign(v) * Math.abs(v) ** (1 / m)); } sum += s.wait; } return i + sum; }
+export const middle = name => { const s = stops.find(s => s.name === name); return (s.from + s.to) / 2; };      // on the page: the middle of the wait at a heading
 export const pace = p => clamp((inner(p + .004) - inner(p - .004)) / .008);
 
 // ---------- The headings in GSAP ----------

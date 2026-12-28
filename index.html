@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <title>Vande Bharat at Mumbai CSMT</title>
-<meta name="claude:search" content="A full-screen, scroll-driven illustrated scene. It opens on the painted building of Mumbai CSMT at dawn. Scrolling lifts it up through the mist into the station, where the Vande Bharat Express stands at platform 1. Then scrolling turns the camera from the front of the train to its side while the light changes from rose dawn to blue mist to gold. Then the train and the station move against each other in parallax, and the station ends in golden light. Then a dark mountain passes in front of everything, and behind it scene 2 opens: the train runs over a stone bridge in front of a waterfall in green Indian hills, and the view slowly rises over villages, rice fields, a temple and a river until the whole train is seen from straight above. Then white clouds close, and when they part scene 3 begins: snow mountains at sunrise with the Chenab arch bridge, first from very far away, then beside the train, then the camera turns to the front and goes very close. The snow dust turns the picture white, the white becomes the foam of waves, and the train crosses the Pamban bridge in a turquoise sea: its middle part comes down for the train, the train comes over the water towards the viewer, and the view rises until the train is seen from straight above. Then the tops of trees close over the sea and scene 4 begins: the train comes along a curve through a green Indian forest, passes very close with a banyan tree behind it, and the view rises over a wide valley with a long stone viaduct, a stream and white flowers in the evening mist. On the front screen stands INDIAN RAILWAYS behind the building, and wherever one scene goes over into the next a heading stands still for a moment: Vande Bharat, Western Ghats, Chenab Bridge, Pamban Bridge, Green Railways, Across India.">
+<meta name="claude:search" content="A full-screen, scroll-driven illustrated scene. It opens on the painted building of Mumbai CSMT at dawn. Scrolling lifts it up through the mist into the station, where the Vande Bharat Express stands at platform 1. Then scrolling turns the camera from the front of the train to its side while the light changes from rose dawn to blue mist to gold. Then the train and the station move against each other in parallax, and the station ends in golden light. Then a dark mountain passes in front of everything, and behind it scene 2 opens: the train runs over a stone bridge in front of a waterfall in green Indian hills, and the view slowly rises over villages, rice fields, a temple and a river until the whole train is seen from straight above. Then white clouds close, and when they part scene 3 begins: snow mountains at sunrise with the Chenab arch bridge, first from very far away, then beside the train, then the camera turns to the front and goes very close. The snow dust turns the picture white, the white becomes the foam of waves, and the train crosses the Pamban bridge in a turquoise sea: its middle part comes down for the train, the train comes over the water towards the viewer, and the view rises until the train is seen from straight above. Then the tops of trees close over the sea and scene 4 begins: the train comes along a curve through a green Indian forest, passes very close with a banyan tree behind it, and the view rises over a wide valley with a long stone viaduct, a stream and white flowers in the evening mist. Where the page ends, that picture goes soft behind a dusky veil and THANKS FOR TRAVELLING rises up, with SEE YOU ON THE NEXT TRAIN below it. On the front screen stands INDIAN RAILWAYS behind the building, and wherever one scene goes over into the next a heading stands still for a moment: Vande Bharat, Western Ghats, Chenab Bridge, Pamban Bridge, Green Railways, Across India. A menu at the top (Station, Ghats, Bridges, Forest) opens one gliding panel with pictures and jumps to each place. Between the headings, short notes in the corners give one railway fact each.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="modulepreload" href="front.js"><link rel="modulepreload" href="ride.js"><link rel="modulepreload" href="station.js"><link rel="modulepreload" href="feed.js"><link rel="modulepreload" href="unpack.js"><link rel="modulepreload" href="valley.js"><link rel="modulepreload" href="third.js"><link rel="modulepreload" href="bridges.js"><link rel="modulepreload" href="sea.js">
-<link rel="modulepreload" href="words.js"><link rel="modulepreload" href="motion.js">
+<link rel="modulepreload" href="words.js"><link rel="modulepreload" href="nav.js"><link rel="modulepreload" href="notes.js"><link rel="modulepreload" href="motion.js">
 <link rel="preload" as="image" href="front/sky.webp"><link rel="preload" as="font" type="font/woff2" href="fonts/heading.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="fonts/heading-narrow.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="fonts/akira.woff2" crossorigin>
 <script>document.documentElement.classList.add('js')</script>
 <!-- GSAP moves the opening, the headings, the scroll hint and the last line (front.js, words.js, motion.js). If it can't be loaded, the page moves as before -->
@@ -16,6 +16,7 @@
 @font-face{font-family:Heading;src:url(fonts/heading.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Heading Narrow";src:url(fonts/heading-narrow.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Akira;src:url(fonts/akira.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Anek;src:url(fonts/anek.woff2) format("woff2");font-weight:650;font-stretch:75% 125%;font-display:swap}      /* the menu */
 @font-face{font-family:Yatra;src:url(fonts/yatra.woff2) format("woff2");font-display:swap}
 :root{color-scheme:light}
 *{box-sizing:border-box}
@@ -118,11 +119,76 @@ html,body{margin:0;background:#7d6284}
 .plain .ghats{--air:linear-gradient(#150d18e0,#150d18e0)}.plain .chenab{--air:linear-gradient(#eef0ffdb,#eef0ffdb)}.plain .pamban{--air:linear-gradient(#f3fbfadb,#f3fbfadb)}.plain .green,.plain .across{--air:linear-gradient(#1f3f1699,#1f3f1699)}
 @media (max-aspect-ratio:1/1){.card,.bharat{--c:min(10vw,12svh)}.ghats{--c:min(9.3vw,12svh)}.green{--c:min(8.5vw,12svh)}.bharat h2 span{display:block}.bharat h2 span+span{margin:.062em 0 0}.card p{font-size:clamp(10px,3.05vw,22px)}.card p+p{font-size:clamp(8.5px,2.35vw,16px)}}
 
+/* the notes in the lower corners, between the headings (notes.js).  --air: a soft ground in the colour of the scene, so that the words can be read on the picture */
+.notes{position:absolute;inset:0;pointer-events:none;overflow:hidden;font:650 clamp(17px,1.35vw,22px)/1.38 Anek,"Segoe UI",system-ui,sans-serif;font-stretch:112%}
+.note{--ink:#fff6e6;--air:43,20,50;--side:clamp(24px,3.4vw,64px);position:absolute;left:0;bottom:0;width:calc(22em + 2*var(--side));max-width:100%;padding:0 var(--side) clamp(30px,5svh,56px);color:var(--ink);visibility:hidden;transition:visibility 0s .4s}
+.note.r{left:auto;right:0}
+.note::before{content:"";position:absolute;left:0;bottom:0;width:min(64vw,1100px);height:calc(100% + 22svh);background:radial-gradient(100% 100% at 0 100%,rgba(var(--air),.88),rgba(var(--air),.7) 34%,rgba(var(--air),.28) 66%,rgba(var(--air),0));opacity:0;transition:opacity .4s ease-out}
+.note.r::before{left:auto;right:0;transform:scaleX(-1)}
+.note>*{position:relative}
+.note h3{margin:0;font-size:clamp(46px,5vw,84px);line-height:1;letter-spacing:-.03em;font-weight:650;white-space:nowrap;padding:.06em 0 .12em;clip-path:inset(0 -50vw 0 -1em)}
+.note h3 span{display:inline-block;transform:translateY(115%);transition:transform .35s cubic-bezier(.5,0,.75,.4)}
+.note p{margin:.35em 0 0;text-wrap:pretty;opacity:0;transform:translateY(14px);transition:opacity .25s ease-out,transform .35s ease-in}
+.note.on{visibility:visible;transition:visibility 0s}.note.on::before{opacity:1;transition:opacity .7s ease-out}
+.note.on h3 span{transform:none;transition:transform .9s cubic-bezier(.22,1,.36,1) .08s}
+.note.on p{opacity:1;transform:none;transition:opacity .6s ease-out .24s,transform .9s cubic-bezier(.22,1,.36,1) .24s}
+.note.hills{--air:24,30,14}.note.snow{--ink:#2f2c63;--air:255,240,238}.note.sea{--ink:#0d3b52;--air:232,250,247}.note.wood{--ink:#21400f;--air:250,253,226}
+@media (max-width:700px){.note,.note.r{--side:22px;left:0;right:0;width:auto;padding-bottom:max(34px,env(safe-area-inset-bottom))}.note::before,.note.r::before{width:100%;height:calc(100% + 110px);transform:none;background:linear-gradient(rgba(var(--air),0),rgba(var(--air),.72) 45%,rgba(var(--air),.9))}.note h3{font-size:clamp(42px,13vw,58px)}}
+@media (max-height:500px){.note{padding-bottom:18px}.note h3{font-size:40px}}
+@media (prefers-reduced-motion:reduce){.note h3 span,.note p{transform:none!important;transition:none!important}.note p{opacity:1}.note,.note.on{transition:none}}
+
+/* the thanks, where the page ends: the last picture goes soft behind a veil of evening dusk.  motion.js moves it with the scroll; never fade .thanks itself, or the blur has nothing behind it to see */
+.thanks{--c:min(5.9vw,15svh)}
+.thanks>.veil{position:absolute;inset:0;opacity:0;-webkit-backdrop-filter:blur(8px) saturate(1.12);backdrop-filter:blur(8px) saturate(1.12);background:radial-gradient(72% 62% at 50% 50%,#3b1d4394,#3b1d4357 58%,#3b1d4326)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.thanks>.veil{background:#3b1d43c4}}
+@media (max-aspect-ratio:1/1){.thanks{--c:min(7.1vw,12svh)}}
+
 /* the last line, at the lower edge of the end screen */
 .foot{position:absolute;inset:auto 0 0;margin:0;padding:9svh max(22px,2.2vw) max(15px,2.1svh);display:flex;justify-content:space-between;align-items:end;gap:14px;font:800 clamp(8.5px,.62vw,12px)/1.35 Akira,"Arial Black",sans-serif;letter-spacing:.07em;color:#fff3df;background:linear-gradient(#3b1d4300,#3b1d4380);opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s;pointer-events:none}
 .foot.on{opacity:1;visibility:visible;transition:opacity 1.6s 1.6s,visibility 0s}
 @media (max-aspect-ratio:1/1){.foot{flex-direction:column;align-items:center;text-align:center;gap:.5em}}
 .foot .m,.foot .m>span{display:inline-block}.foot .m{overflow:hidden;vertical-align:bottom}      /* with GSAP each word rises out of its line (motion.js) */
+
+/* ---------- menu ---------- */
+/* nav.js opens it.  One panel for all four words: it glides and changes its size, the lists inside cross over.  --glide is the curve of everything that travels */
+.dim{position:absolute;inset:0;opacity:0;pointer-events:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);background:#3b1d4340;transition:opacity .3s ease-out,visibility 0s .3s;visibility:hidden}
+.dim.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .4s ease-out,visibility 0s}
+.nav{--glide:cubic-bezier(.22,1,.36,1);--plum:#3b1d43;--cream:#fff6e6;position:absolute;inset:0 0 auto;height:0;font:650 14.5px/1 Anek,"Segoe UI",system-ui,sans-serif;font-stretch:112%;visibility:hidden}
+.js .nav.here{visibility:visible}
+.bar{position:absolute;left:50%;top:max(8px,env(safe-area-inset-top));display:flex;padding:3px;border-radius:99px;background:#3b1d43d9;transform:translate(-50%,-64px);transition:transform .45s cubic-bezier(.5,0,.75,.4)}
+.nav.here .bar{transform:translate(-50%,0);transition:transform .8s var(--glide)}.nav.here.away .bar{transform:translate(-50%,-64px);transition:transform .35s cubic-bezier(.5,0,.75,.4)}
+.bar button{position:relative;height:32px;margin:0;padding:1px 17px 0;border:0;border-radius:99px;background:none;color:var(--cream);font:inherit;letter-spacing:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bar button::after{content:"";position:absolute;inset:-8px 0 -12px}                 /* a bigger place to touch, and no gap on the way down to the panel */
+.over{position:absolute;inset:0;display:flex;padding:3px;border-radius:99px;background:var(--cream);color:var(--plum);pointer-events:none;opacity:0;transition:clip-path .45s var(--glide),opacity .2s}.nav.open .over{opacity:1}
+.over span{display:grid;place-items:center;height:32px;padding:1px 17px 0}
+.pill{position:absolute;left:0;top:3px;height:32px;border-radius:99px;background:var(--cream);opacity:.17;transition:transform .45s var(--glide),width .45s var(--glide),opacity .2s}      /* at rest it marks the part of the journey you are in */
+.nav.open .pill{opacity:0}
+.panel{position:absolute;left:0;top:calc(max(8px,env(safe-area-inset-top)) + 46px);overflow:hidden;contain:layout paint;border-radius:18px;background:var(--cream);color:var(--plum);opacity:0;visibility:hidden;transform:translate(var(--x,0),-10px) scale(.97);transform-origin:50% 0;transition:opacity .2s ease-out,transform .2s ease-out,visibility 0s .2s}
+.nav.open .panel{opacity:1;visibility:visible;transform:translate(var(--x,0),0);transition:opacity .22s ease-out,transform .5s var(--glide),width .5s var(--glide),height .5s var(--glide),visibility 0s}
+.nav .panel.still{transform:translate(var(--x,0),-10px) scale(.97);transition:none}
+.list{position:absolute;left:0;top:0;display:flex;align-items:stretch;width:max-content;padding:8px;opacity:0;visibility:hidden;transform:translateX(calc(var(--way,0)*-44px));transition:opacity .16s ease-out,transform .4s var(--glide),visibility 0s .16s}
+.list.on{opacity:1;visibility:visible;transform:none;transition:opacity .32s .06s ease-out,transform .5s var(--glide),visibility 0s}
+.list.from{transform:translateX(calc(var(--way,0)*44px));transition:none}
+.list ul{display:flex;flex-direction:column;justify-content:center;margin:0;padding:10px 30px 10px 20px;list-style:none;font-size:20px;letter-spacing:-.005em}
+.list a{display:block;padding:11px 0;color:inherit;text-decoration:none;white-space:nowrap}
+.roll{display:block;position:relative;overflow:hidden;line-height:1.25}
+.roll>span,.roll::after{display:block;transition:transform .42s var(--glide)}
+.roll::after{content:attr(data-text) / "";position:absolute;left:0;top:100%;color:#b83c0b}
+.list a:focus-visible .roll>span,.list a:focus-visible .roll::after{transform:translateY(-100%)}
+@media (hover:hover){.list a:hover .roll>span,.list a:hover .roll::after{transform:translateY(-100%)}}
+.view{position:relative;width:308px;height:200px;border-radius:10px;overflow:hidden;background:#e9b7a8}
+.view figure{position:absolute;inset:0;margin:0;opacity:0;filter:blur(14px);transform:scale(1.08);transition:opacity .4s ease-out,filter .45s ease-out,transform .7s var(--glide)}
+.view figure.on{opacity:1;filter:none;transform:none;z-index:1}
+.view img{display:block;width:100%;height:100%;object-fit:cover}
+.view figcaption{position:absolute;inset:auto 0 0;padding:44px 14px 12px;color:var(--cream);font-size:14px;line-height:1.35;text-wrap:balance;background:linear-gradient(#3b1d4300,#3b1d43b8 60%,#3b1d43d9)}
+.bar button:focus-visible,.list a:focus-visible{outline:2px solid #ff8a3d;outline-offset:2px;border-radius:8px}.bar button:focus-visible{border-radius:99px}
+/* the mist between two places */
+.travel{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;padding:0 20px;text-align:center;color:#3b1d43;font:800 clamp(18px,2.4vw,34px)/1.15 Akira,"Arial Black",sans-serif;text-transform:uppercase;background:linear-gradient(#e7a3a6,#fcc1aa 55%,#ffe3c6);opacity:0;visibility:hidden;transition:opacity .7s ease-in-out,visibility 0s .7s}
+.travel.on{opacity:1;visibility:visible;transition:opacity .45s ease-in-out,visibility 0s}
+.travel small{font-size:11px;letter-spacing:.07em}
+@media (max-width:700px){.nav{font-size:14px}.bar button,.over span{padding:1px 12px 0}.list{flex-direction:column;width:min(100vw - 24px,400px)}.list ul{order:1;padding:10px 12px 6px}.view{width:100%;height:auto;aspect-ratio:720/430}}
+@media (max-width:359px){.bar button,.over span{padding:1px 8px 0}}
+@media (prefers-reduced-motion:reduce){.nav,.nav *,.nav *::after{transition-duration:.01s!important;transition-delay:0s!important}.panel,.list,.view figure{transition:opacity .2s!important}.view figure{filter:none;transform:none}.nav .panel,.nav .panel.still{transform:translate(var(--x,0),0)}.list,.list.from{transform:none}.travel,.travel.on{transition-duration:.2s}}
 
 /* thin line while pictures are still loading */
 .load{position:absolute;left:0;bottom:0;width:100%;height:3px;background:#fff3d6;transform:scaleX(0);transform-origin:0 50%;transition:opacity .5s,transform .3s}
@@ -169,9 +235,39 @@ html,body{margin:0;background:#7d6284}
       <section class="card green"><h2><span>GREEN</span> <span>RAILWAYS</span></h2><p>ON THE WAY TO NET ZERO CARBON BY 2030</p></section>
       <section class="card across"><h2><span>ACROSS</span> <span>INDIA</span></h2><p>ABOUT 25,000 TRAINS EVERY DAY</p></section>
     </div>
+    <div class="notes" id="notes">
+      <section class="note hall r" data-from="2.05" data-to="3.6"><h3><span>1853</span></h3><p>India’s first passenger train ran from Bombay to Thane on 16 April 1853.</p></section>
+      <section class="note hall" data-from="4" data-to="5.8"><h3><span>10 years</span></h3><p>That is how long this station took to build, from 1878. F. W. Stevens designed it. A World Heritage Site since 2004.</p></section>
+      <section class="note hall r" data-from="6.2" data-to="8.1"><h3><span>2019</span></h3><p>Vande Bharat made its first run from New Delhi to Varanasi on 15 February 2019.</p></section>
+      <section class="note hills" data-from="10.8" data-to="12.6"><h3><span>1998</span></h3><p>The full Konkan Railway opened on 26 January 1998, Republic Day.</p></section>
+      <section class="note hills r" data-from="13.1" data-to="15"><h3><span>6.5 km</span></h3><p>The length of the Karbude tunnel near Ratnagiri, one of 91 on this line.</p></section>
+      <section class="note hills" data-from="15.6" data-to="17.5"><h3><span>All electric</span></h3><p>The whole Konkan route now runs on electric power, from Roha to Thokur.</p></section>
+      <section class="note snow" data-from="20.6" data-to="22.6"><h3><span>1,315 m</span></h3><p>The length of the Chenab Bridge. It stands higher than the Eiffel Tower.</p></section>
+      <section class="note snow r" data-from="23.1" data-to="24.9"><h3><span>266 km/h</span></h3><p>The wind speed this bridge is designed to withstand.</p></section>
+      <section class="note snow" data-from="25.4" data-to="27"><h3><span>120 years</span></h3><p>The working life the bridge is designed for.</p></section>
+      <section class="note sea" data-from="30.2" data-to="32.2"><h3><span>72.5 m</span></h3><p>This span lifts straight up by as much as 17 metres, so ships can pass below.</p></section>
+      <section class="note sea r" data-from="32.8" data-to="34.8"><h3><span>1914</span></h3><p>The first Pamban Bridge was built in 1914. The new one opened on 6 April 2025.</p></section>
+      <section class="note sea" data-from="36.3" data-to="38.5"><h3><span>99 spans</span></h3><p>They carry the railway over the sea to Rameswaram Island.</p></section>
+      <section class="note wood" data-from="40.9" data-to="42.8"><h3><span>99.6%</span></h3><p>Share of India’s broad gauge network that was electrified by March 2026.</p></section>
+      <section class="note wood r" data-from="44.1" data-to="45.5"><h3><span>Banyan</span></h3><p>India’s national tree. Its hanging roots grow down and become new trunks.</p></section>
+      <section class="note wood r" data-from="47" data-to="48.8"><h3><span>9.1 crore</span></h3><p>Passengers carried by Vande Bharat trains by April 2026. The first train in 1853 carried about 400.</p></section>
+      <section class="note wood" data-from="49.4" data-to="51.7"><h3><span>One journey</span></h3><p>From Mumbai through the Ghats, over the Chenab and the sea, into the green valley.</p></section>
+    </div>
     <picture aria-hidden="true" class="mist a"><source type="image/avif" srcset="front/mistA.avif"><img src="front/mistA.webp" alt="" fetchpriority="high" decoding="async"></picture><picture aria-hidden="true" class="mist b"><source type="image/avif" srcset="front/mistB.avif"><img src="front/mistB.webp" alt="" fetchpriority="low" decoding="async"></picture>
+    <section class="card thanks" id="thanks"><div class="veil" aria-hidden="true"></div><h2><span>THANKS FOR</span> <span>TRAVELLING</span></h2><p>SEE YOU ON THE NEXT TRAIN</p><p>ILLUSTRATED CONCEPT, NOT AN OFFICIAL WEBSITE OF INDIAN RAILWAYS</p></section>
     <p class="foot" id="foot"><span>SEE YOU ON THE NEXT TRAIN</span> <span>ILLUSTRATED CONCEPT, NOT AN OFFICIAL WEBSITE OF INDIAN RAILWAYS</span></p>
     <div class="hint" id="hint" aria-hidden="true">Scroll<i></i></div>
+    <div class="dim" aria-hidden="true"></div>
+    <nav class="nav" id="nav" aria-label="Places on the journey">
+      <div class="bar"><i class="pill" aria-hidden="true"></i><button type="button" aria-expanded="false">Station</button><button type="button" aria-expanded="false">Ghats</button><button type="button" aria-expanded="false">Bridges</button><button type="button" aria-expanded="false">Forest</button></div>
+      <div class="panel">
+        <div class="list"><ul><li><a href="#csmt">Mumbai CSMT</a></li><li><a href="#bharat">Vande Bharat</a></li><li><a href="#platform">Platform 1</a></li></ul><div class="view" aria-hidden="true"><figure><img data-src="menu/csmt.webp" alt="" width="720" height="468" decoding="async"><figcaption>On track since 1853</figcaption></figure><figure><img data-src="menu/bharat.webp" alt="" width="720" height="468" decoding="async"><figcaption>160 km/h, designed and built in India</figcaption></figure><figure><img data-src="menu/platform.webp" alt="" width="720" height="468" decoding="async"><figcaption>Blue mist before the train leaves</figcaption></figure></div></div>
+        <div class="list"><ul><li><a href="#ghats">Western Ghats</a></li><li><a href="#villages">Villages</a></li><li><a href="#river">River</a></li></ul><div class="view" aria-hidden="true"><figure><img data-src="menu/ghats.webp" alt="" width="720" height="468" decoding="async"><figcaption>91 tunnels and 1,891 bridges</figcaption></figure><figure><img data-src="menu/villages.webp" alt="" width="720" height="468" decoding="async"><figcaption>Red roofs and rice fields</figcaption></figure><figure><img data-src="menu/river.webp" alt="" width="720" height="468" decoding="async"><figcaption>The whole train from straight above</figcaption></figure></div></div>
+        <div class="list"><ul><li><a href="#chenab">Chenab</a></li><li><a href="#pamban">Pamban</a></li></ul><div class="view" aria-hidden="true"><figure><img data-src="menu/chenab.webp" alt="" width="720" height="468" decoding="async"><figcaption>359 metres above the river</figcaption></figure><figure><img data-src="menu/pamban.webp" alt="" width="720" height="468" decoding="async"><figcaption>A sea bridge, 2.07 km long</figcaption></figure></div></div>
+        <div class="list"><ul><li><a href="#green">Green Railways</a></li><li><a href="#banyan">Banyan Tree</a></li><li><a href="#across">Across India</a></li></ul><div class="view" aria-hidden="true"><figure><img data-src="menu/green.webp" alt="" width="720" height="468" decoding="async"><figcaption>On the way to net zero carbon by 2030</figcaption></figure><figure><img data-src="menu/banyan.webp" alt="" width="720" height="468" decoding="async"><figcaption>Through the forest</figcaption></figure><figure><img data-src="menu/across.webp" alt="" width="720" height="468" decoding="async"><figcaption>About 25,000 trains every day</figcaption></figure></div></div>
+      </div>
+    </nav>
+    <div class="travel" role="status"><small>NEXT STOP</small> <b></b></div>
     <div class="load wait" id="load" aria-hidden="true"></div>
   </div>
 </main>
